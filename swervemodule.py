@@ -21,6 +21,7 @@ from wpimath.geometry import Rotation2d
 from wpimath.kinematics import SwerveModuleState
 import CTREModuleState
 import constants
+from ntcore import NetworkTableInstance
 
 kWheelRadius = 0.0508
 kEncoderResolution = 4096
@@ -101,7 +102,7 @@ class SwerveModule:
 
         # Optimize the reference state to avoid spinning further than 90 degrees
         optimizeDesiredState = CTREModuleState.CTREModuleState.optimize(desiredState,self.getState().angle)
-        driveSpeed = desiredState.speed / constants.DriveConstants.maxRobotSpeedmps
+        driveSpeed = optimizeDesiredState.speed / constants.DriveConstants.maxRobotSpeedmps
         self.driveMotor.set(driveSpeed)
 
         if abs(desiredState.speed) <= constants.DriveConstants.maxRobotSpeedmps * 0.01:
@@ -117,20 +118,4 @@ class SwerveModule:
         # driving.
 
         # Calculate the drive output from the drive PID controller.
-        driveOutput = self.drivePIDController.calculate(
-            self.driveEncoder.getRate(), desiredState.speed
-        )
-
-        driveFeedforward = self.driveFeedforward.calculate(desiredState.speed)
-
-        # Calculate the turning motor output from the turning PID controller.
-        turnOutput = self.turningPIDController.calculate(
-            self.turningEncoder.getDistance(), desiredState.angle.radians()
-        )
-
-        turnFeedforward = self.turnFeedforward.calculate(
-            self.turningPIDController.getSetpoint().velocity
-        )
-
-        self.driveMotor.setVoltage(driveOutput + driveFeedforward)
-        self.turningMotor.setVoltage(turnOutput + turnFeedforward)
+        

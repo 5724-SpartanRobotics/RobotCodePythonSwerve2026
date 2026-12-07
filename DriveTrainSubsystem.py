@@ -28,10 +28,10 @@ class DriveTrain(commands2.Subsystem):
 
         self.gyro = Pigeon2(constants.CanIdConstants.PigeonID)
         self.UpdateGyro()
-        self.LF = swervemodule.SwerveModule(constants.CanIdConstants.LFTurnMotor,constants.CanIdConstants.LFDriveMotor,constants.CanIdConstants.LFCanID,constants.DriveConstants.LFOff,"LF",self)
-        self.RF = swervemodule.SwerveModule(constants.CanIdConstants.RFTurnMotor,constants.CanIdConstants.RFDriveMotor,constants.CanIdConstants.RFCanID,constants.DriveConstants.RFOff,"RF",self)
-        self.LB = swervemodule.SwerveModule(constants.CanIdConstants.LBTurnMotor,constants.CanIdConstants.LBDriveMotor,constants.CanIdConstants.LBCanID,constants.DriveConstants.LBOff,"LB",self)
-        self.RB = swervemodule.SwerveModule(constants.CanIdConstants.RBTurnMotor,constants.CanIdConstants.RBDriveMotor,constants.CanIdConstants.RBCanID,constants.DriveConstants.RBOff,"RB",self)
+        self.LF = swervemodule.SwerveModule(constants.CanIdConstants.LFDriveMotor,constants.CanIdConstants.LFTurnMotor,constants.CanIdConstants.LFCanID,constants.DriveConstants.LFOff,"LF",self)
+        self.RF = swervemodule.SwerveModule(constants.CanIdConstants.RFDriveMotor,constants.CanIdConstants.RFTurnMotor,constants.CanIdConstants.RFCanID,constants.DriveConstants.RFOff,"RF",self)
+        self.LB = swervemodule.SwerveModule(constants.CanIdConstants.LBDriveMotor,constants.CanIdConstants.LBTurnMotor,constants.CanIdConstants.LBCanID,constants.DriveConstants.LBOff,"LB",self)
+        self.RB = swervemodule.SwerveModule(constants.CanIdConstants.RBDriveMotor,constants.CanIdConstants.RBTurnMotor,constants.CanIdConstants.RBCanID,constants.DriveConstants.RBOff,"RB",self)
 
         self.kinematics = wpimath.kinematics.SwerveDrive4Kinematics(
             constants.DriveConstants.LFLocation,

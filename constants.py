@@ -12,22 +12,22 @@ HalfPI = math.pi / 2.0
 
 
 class CanIdConstants:
-    LFTurnMotor = 7
-    LFDriveMotor = 8
-    LBTurnMotor = 6
+    LFTurnMotor = 2
+    LFDriveMotor = 3
+    LBTurnMotor = 4
     LBDriveMotor = 5
-    RBTurnMotor = 3
-    RBDriveMotor = 4
-    RFTurnMotor = 2
-    RFDriveMotor = 1
+    RBTurnMotor = 6
+    RBDriveMotor = 7
+    RFTurnMotor = 8
+    RFDriveMotor = 9
 
     LFCanID = 10
     LBCanID = 11
-    RFCanID = 13
-    RBCanID = 12
+    RFCanID = 12
+    RBCanID = 13
 
     PigeonID = 14
-    PDHID = 50
+    PDHID = 1
 
 
 class DriveConstants:
