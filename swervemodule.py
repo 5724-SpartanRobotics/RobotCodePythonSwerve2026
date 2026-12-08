@@ -48,6 +48,7 @@ class SwerveModule:
         :param turningEncoderChannelA: DIO input for the turning encoder channel A
         :param turningEncoderChannelB: DIO input for the turning encoder channel B
         """
+        self.moduleName = name
         self.driveAngle = 0
         self.driveSpeed = 0
         self.turnMotorOffset = offSet
@@ -76,6 +77,13 @@ class SwerveModule:
                 status = self.turningMotor.configurator.apply(self.turnConfiguration)
                 if status == phoenix6.status_code.StatusCode.is_ok:
                     break
+        self.rawAbsAnglePublisher = NetworkTableInstance.getDefault().getTable("SmartDashboard").getDoubleTopic("swerve/modules/" + self.moduleName + "/Raw Absolute Encoder").publish()
+        self.adjAbsAnglePublisher = NetworkTableInstance.getDefault().getTable("SmartDashboard").getDoubleTopic("swerve/modules/" + self.moduleName + "/Adjusted Absolute Encoder").publish()
+        self.rawAnglePublisher = NetworkTableInstance.getDefault().getTable("SmartDashboard").getDoubleTopic("swerve/modules/" + self.moduleName + "/Raw Angle Encoder").publish()
+        self.rawDriveEncoderPublisher = NetworkTableInstance.getDefault().getTable("SmartDashboard").getDoubleTopic("swerve/modules/" + self.moduleName + "/Raw Drive Encoder").publish()
+        self.rawDriveVelocityPublisher = NetworkTableInstance.getDefault().getTable("SmartDashboard").getDoubleTopic("swerve/modules/" + self.moduleName + "/Raw Drive Velocity").publish()
+        self.speedSetpointPublisher = NetworkTableInstance.getDefault().getTable("SmartDashboard").getDoubleTopic("swerve/modules/" + self.moduleName + "/Speed Setpoint").publish()
+        self.angleSetpointPublisher = NetworkTableInstance.getDefault().getTable("SmartDashboard").getDoubleTopic("swerve/modules/" + self.moduleName + "/Angle Setpoint").publish()
 
     def resetTurnToAbsolute(self):
         canCodePosInRadians = self.canCoder.get_absolute_position().value_as_double * (math.pi * 2.0)
@@ -113,9 +121,19 @@ class SwerveModule:
         self.turningMotor.set_control(self.turnVoltagePosition.with_position(-conversions.Conversions.radiansToFalcon(angle)))
         self.driveAngle = angle
 
+        self.speedSetpointPublisher.set(desiredState.speed)
+        self.angleSetpointPublisher.set(desiredState.angle.degrees())
+
         # Scale speed by cosine of angle error. This scales down movement perpendicular to the desired
         # direction of travel that can occur when modules change directions. This results in smoother
         # driving.
 
         # Calculate the drive output from the drive PID controller.
+    def updateTelemerty(self):
+        self.rawAbsAnglePublisher.set(self.canCoder.get_absolute_position().value_as_double)
+        self.rawAnglePublisher.set(self.turningMotor.get_position().value_as_double)
+        self.rawDriveEncoderPublisher.set(self.driveMotor.get_position().value_as_double)
+        self.rawDriveVelocityPublisher.set(self.driveMotor.get_velocity().value_as_double * 60)
+        self.adjAbsAnglePublisher.set(self.canCoder.get_absolute_position().value_as_double - self.turnMotorOffset)
+
         
